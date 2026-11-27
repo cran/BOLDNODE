@@ -237,35 +237,35 @@ base_counts <- colSums(alphabetFrequency(clytus_data, baseOnly = TRUE))
 base_props <- base_counts / sum(base_counts)
 base_props
 
-## ----sequence_alignment,message=F,warning=F,eval=requireNamespace("muscle",quietly=TRUE)----
-library(Biostrings)
-library(muscle)
-alignment_muscle <- muscle(clytus_data)
+## ----sequence_alignment,message=F,warning=F,eval=requireNamespace("muscle",quietly=TRUE)&&requireNamespace("Biostrings",quietly=TRUE)&&requireNamespace("MultipleAlignment",quietly=TRUE)----
+# library(Biostrings)
+# library(muscle)
+# alignment_muscle <- muscle(clytus_data)
 
-## ----NJ tree,message=F,warning=F,eval=requireNamespace("muscle",quietly=TRUE),fig.width=12, fig.height=12, dpi=300----
-library(ape)
-library(phangorn)
-# Convert the alignment to DNABin
-dna_bin <- as.DNAbin(alignment_muscle)
-
-# Distance matrix using K80
-dist_matrix <- dist.dna(
-  dna_bin,
-  model = "K80"
-)
-
-# Neighbor Joining tree
-nj_tree <- nj(dist_matrix)
-
-# midpoint rooting
-nj_tree <- midpoint(nj_tree)
-
-# Plot tree
-plot(
-  nj_tree,
-  cex = 0.6,
-  main = "Neighbor-Joining Tree"
-)
+## ----NJ tree,message=F,warning=F,eval=requireNamespace("muscle",quietly=TRUE)&&requireNamespace("Biostrings",quietly=TRUE)&&requireNamespace("MultipleAlignment",quietly=TRUE),fig.width=12, fig.height=12, dpi=300----
+# library(ape)
+# library(phangorn)
+# # Convert the alignment to DNABin
+# dna_bin <- as.DNAbin(alignment_muscle)
+# 
+# # Distance matrix using K80
+# dist_matrix <- dist.dna(
+#   dna_bin,
+#   model = "K80"
+# )
+# 
+# # Neighbor Joining tree
+# nj_tree <- nj(dist_matrix)
+# 
+# # midpoint rooting
+# nj_tree <- midpoint(nj_tree)
+# 
+# # Plot tree
+# plot(
+#   nj_tree,
+#   cex = 0.6,
+#   main = "Neighbor-Joining Tree"
+# )
 
 ## ----sf_object----------------------------------------------------------------
 # Filter for genus Monochamus
